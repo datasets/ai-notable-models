@@ -1,14 +1,14 @@
-Epoch AI's database of notable AI models as two tidy tables: one row per model with its publication date, developer, country, domain, parameter count, training compute in floating-point operations (FLOP), training dataset size, training time, hardware, power draw and estimated training cost, plus the models that set a new record for training compute. Epoch counts a model as notable if it advanced the state of the art, is highly cited, saw significant use, was historically significant or cost a lot to train. Many figures are Epoch's estimates rather than numbers the developers published, and each model carries Epoch's confidence rating.
+Epoch AI's database of notable AI models as two tidy tables: one row per model with its publication date, developer, country, domain, parameter count, training compute in floating-point operations (FLOP), training dataset size, training time, hardware, power draw and estimated training cost, plus a second table of running maxima of available training-compute estimates among notable models. Epoch counts a model as notable if it advanced the state of the art, is highly cited, saw significant use, was historically significant or cost a lot to train. Many figures are Epoch's estimates rather than numbers the developers published; Epoch's confidence rating is included where supplied.
 
 Updated weekly by a scheduled job that downloads Epoch's CSVs and rebuilds the tables; `archive/sources.json` gives the retrieval date. Numbers quoted below are from the download of 28 November 2026 (1,102 models, the latest published on 10 November 2026).
 
 ## What stands out
 
-The largest AI training run in Epoch's records, OpenAI's GPT-6 Astra (September 2026), is estimated at 9.4e26 FLOP: about 3,000 times the 3.14e23 FLOP of GPT-3 in May 2020. Over those 6.3 years the record roughly doubled every 6.5 months, or grew 3.6 times a year.
+Across 484 notable models published from January 2010 through November 2026 with available training-compute estimates, a least-squares fit implies a doubling every 5.7 months, or 4.3 times a year. This describes the selected models with available estimates in Epoch AI's 28 November 2026 snapshot; incomplete coverage and estimation uncertainty limit generalization.
 
-A trend line through all 484 notable models with a compute estimate published since January 2010 gives a similar pace: a doubling every 5.7 months (4.3 times a year).
+The highest recorded point estimate in the notable-model table is OpenAI's GPT-6 Astra (September 2026), at 9.4e26 FLOP, about 3,000 times GPT-3's 3.14e23 FLOP in May 2020. That endpoint comparison is equivalent to a doubling every 6.5 months over 6.3 years.
 
-Both are estimates. Epoch rates GPT-3's figure Confident (its 90% range is within about 3 times either way) but GPT-6 Astra's only Likely (within about 10 times either way), so the 3,000-fold figure could be several times too high or too low. Method: the record ratio is GPT-6 Astra's compute divided by GPT-3's, and the doubling time is the years between them (days / 365.25) x 12 / log2 of that ratio; the trend is an ordinary least-squares fit of log2(training compute) on publication date.
+These are point estimates. Epoch labels GPT-3 Confident and GPT-6 Astra Likely. The generic Likely category allows roughly a factor of 10 either way, but Astra's archived compute notes give a narrower interval of about 5e26 to 2e27 FLOP. The ratio and endpoint growth rate inherit uncertainty in both estimates. Method: the trend is an ordinary least-squares fit of log2(training compute) on publication date; the endpoint ratio is GPT-6 Astra's compute divided by GPT-3's, and its doubling time is the years between them (days / 365.25) x 12 / log2 of that ratio.
 
 ## Data
 
@@ -17,13 +17,13 @@ Both are estimates. Epoch rates GPT-3's figure Confident (its 90% range is withi
 - `model`, `publication_date` (YYYY-MM-DD; Epoch writes the 15th when only the month is known and 1 July when only the year is known).
 - `organization`, `organization_category` (Industry, Academia, Research collective, Government), `country`: comma-separated where there are several.
 - `domain` (Language, Vision, Multimodal, Games, Biology and others) and `task`.
-- `parameters`, `training_compute_flop` (pretraining plus fine-tuning, so a fine-tuned model includes its base model), `training_dataset_size` (datapoints in the unit Epoch uses for the domain; usually tokens for language models), `training_time_hours`, `training_hardware`, `hardware_quantity`, `training_power_draw_w`, `training_compute_cost_2023_usd` (Epoch's amortised hardware plus energy estimate, in 2023 dollars).
+- `parameters`, `training_compute_flop` (pretraining plus fine-tuning, so a fine-tuned model includes its base model), `training_dataset_size` (Epoch's recorded dataset-size value; units vary by model, including words or tokens for language models, and are not normalized; consult the archived source notes before comparing), `training_time_hours`, `training_hardware`, `hardware_quantity`, `training_power_draw_w`, `training_compute_cost_2023_usd` (Epoch's amortised hardware plus energy estimate, in 2023 dollars).
 - `confidence`: Epoch's rating for the least certain of compute, parameters and dataset size (Confident, Likely, Speculative, Unknown).
 - `notability_criteria`, `model_accessibility` (open weights, API, hosted, unreleased).
 - `frontier_model`: in the top 5 by training compute when released (Epoch's flag). `large_scale`: on Epoch's Large-scale AI models list (at least, or possibly at least, 1e23 FLOP).
 - `link`: paper, report or announcement.
 
-`data/compute-records.csv`: the 41 models that each used more training compute than every notable model with an estimate published before them, from 1950 to GPT-6 Astra, with the record they overtook and by how many times.
+`data/compute-records.csv`: 41 running maxima of available training-compute estimates among notable models, from 1950 to September 2026. Models are ordered by publication date, with smaller compute first on the same date. The previous-model and ratio columns describe this constructed sequence; same-day release order is unknown.
 
 Field definitions are in `datapackage.json` and in Epoch's [records documentation](https://epoch.ai/data/ai-models-documentation/records).
 

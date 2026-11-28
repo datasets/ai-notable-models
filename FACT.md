@@ -6,6 +6,7 @@ Claims (README "What stands out", numbers from the Epoch download of 2026-11-28)
 - That is about 3,000 times GPT-3 175B (davinci) (2020-05-28, 3.14e23 FLOP, Confident).
 - Over those 6.3 years (days / 365.25) that is a doubling every 6.5 months, or 3.6 times a year. Doubling time = years x 12 / log2(ratio); growth a year = ratio^(1/years).
 - An ordinary least-squares fit of log2(training_compute_flop) on publication date (years since 2010-01-01, days / 365.25), over all 484 notable models with a compute value published on or after 2010-01-01, gives 2.10 doublings a year: a doubling every 5.7 months, 4.3 times a year.
+- GPT-6 Astra's archived compute notes give an approximate interval of 5e26 to 2e27 FLOP (README caveat; the command prints the matching sentence).
 - Counts quoted in the README: 1,102 models, 546 with compute, 734 with parameters, 180 with cost, latest publication 2026-11-10, 41 compute records.
 - PACK.md also uses: 26 models at or above 1e25 FLOP, the first GPT-4 (Mar 2023) at 2.1e25 FLOP (Likely), 16 of them published since 1 January 2025.
 
@@ -32,6 +33,8 @@ print("OLS log2(compute) on date, models since 2010-01-01: n %d, %.3f doublings 
 big=[r for r in C if float(r["training_compute_flop"])>=1e25]
 print("models >=1e25 FLOP:",len(big),"| first:",min(big,key=lambda r:r["publication_date"])["model"],min(r["publication_date"] for r in big),"| published 2025-01-01 on:",sum(1 for r in big if r["publication_date"]>="2025-01-01"))
 fm=[r for r in N if r["frontier_model"]=="true" and r["publication_date"]>="2025-01-01"]
+import re
+print("Astra notes:",re.findall(r"[^.]*5e26[^.]*\.?",open("archive/notable_ai_models.csv",encoding="utf-8").read())[:1])
 print("frontier models published 2025-01-01 on:",len(fm),"| US-only:",sum(1 for r in fm if r["country"]=="United States of America"),"| China-only:",sum(1 for r in fm if r["country"]=="China"))
 PY
 ```
@@ -45,6 +48,7 @@ GPT-3: 2020-05-28 3.14e+23 Confident | GPT-4: 2023-03-15 2.1e+25 Likely
 largest/GPT-3 ratio 2994 over 6.27 years: doubling every 6.5 months, 3.59x a year
 OLS log2(compute) on date, models since 2010-01-01: n 484, 2.099 doublings a year, doubling every 5.7 months, 4.28x a year
 models >=1e25 FLOP: 26 | first: GPT-4 (Mar 2023) 2023-03-15 | published 2025-01-01 on: 16
+Astra notes: [' See more detailed estimate in this notebook, yielding a CI of ~[5e26, 2e27] FLOP.']
 frontier models published 2025-01-01 on: 7 | US-only: 7 | China-only: 0
 ```
 
