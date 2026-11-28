@@ -1,0 +1,42 @@
+publication_date,model,organization,training_compute_flop,confidence,previous_record_model,times_previous_record
+1950-07-02,Theseus,Bell Laboratories,40,Confident,,
+1957-01-01,Perceptron Mark I,"Cornell Aeronautical Laboratory,Cornell University",694894.9377361819,Likely,Theseus,17370
+1959-02-01,Pandemonium (morse),Massachusetts Institute of Technology (MIT),600000000,Speculative,Perceptron Mark I,863.4
+1960-03-30,Perceptron (1960),Cornell Aeronautical Laboratory,720000000,Speculative,Pandemonium (morse),1.2
+1987-06-06,NetTalk (dictionary),Princeton University,27664065000,Confident,Perceptron (1960),38.42
+1987-06-06,NetTalk (transcription),Princeton University,28328002560,Confident,NetTalk (dictionary),1.024
+1989-11-27,Handwritten digit recognition network,AT&T,181440000000,Confident,NetTalk (transcription),6.405
+1989-12-01,Zip CNN,"AT&T,Bell Laboratories",1496338054440,Confident,Handwritten digit recognition network,8.247
+1992-05-01,TD-Gammon,IBM,18232157622832.703,Speculative,Zip CNN,12.18
+1994-12-02,Predictive Coding NN,Technical University of Munich,18621900000000,Confident,TD-Gammon,1.021
+1997-11-15,LSTM,Technical University of Munich,31512000000000,Confident,Predictive Coding NN,1.692
+2000-11-28,PoE MNIST,University College London (UCL),51810000000000,Confident,LSTM,1.644
+2000-11-28,Neural LM,University of Montreal / Université de Montréal,6339000000000000,Confident,PoE MNIST,122.4
+2007-06-22,KN-LM,Google,773038080000000000,Likely,Neural LM,121.9
+2007-06-22,SB-LM,Google,1449446400000000000,Likely,KN-LM,1.875
+2013-01-16,DistBelief NNLM,Google,2612736000000000000,Likely,SB-LM,1.803
+2014-06-18,SPPNet,"Microsoft,Xi’an Jiaotong University,University of Science and Technology of China (USTC)",3411072000000000000,Confident,DistBelief NNLM,1.306
+2014-09-04,VGG19,University of Oxford,11000000000000000000,Likely,SPPNet,3.225
+2014-09-04,VGG16,University of Oxford,12291000000000000000,Confident,VGG19,1.117
+2014-09-10,Seq2Seq LSTM,Google,56000000000000000000,Confident,VGG16,4.556
+2014-12-03,SNM-skip,Google,297600000001000000000,Speculative,Seq2Seq LSTM,5.314
+2015-10-01,AlphaGo Fan,DeepMind,380000000000000000000,Likely,SNM-skip,1.277
+2016-01-27,AlphaGo Lee,DeepMind,1.9e+21,Speculative,AlphaGo Fan,5
+2016-09-26,GNMT,Google,6.620000000001e+21,Likely,AlphaGo Lee,3.484
+2018-05-02,ResNeXt-101 32x48d,Facebook,8.74395e+21,Confident,GNMT,1.321
+2019-09-17,Megatron-LM (8.3B),Nvidia,9.1e+21,Likely,ResNeXt-101 32x48d,1.041
+2019-09-17,Megatron-BERT,Nvidia,2.2e+22,Confident,Megatron-LM (8.3B),2.418
+2019-10-23,T5-11B,Google,3.3e+22,Confident,Megatron-BERT,1.5
+2019-10-30,AlphaStar,DeepMind,1.0773400001e+23,Confident,T5-11B,3.265
+2020-01-28,Meena,Google Brain,1.12e+23,Confident,AlphaStar,1.04
+2020-05-28,GPT-3 175B (davinci),OpenAI,3.14e+23,Confident,Meena,2.804
+2021-08-11,Jurassic-1-Jumbo,AI21 Labs,3.7e+23,Confident,GPT-3 175B (davinci),1.178
+2021-09-03,FLAN 137B,Google Research,2.047e+24,Confident,Jurassic-1-Jumbo,5.532
+2022-03-15,GPT-3.5 (davinci-002),OpenAI,2.578e+24,Speculative,FLAN 137B,1.259
+2022-06-29,Minerva (540B),Google,2.7415e+24,Confident,GPT-3.5 (davinci-002),1.063
+2023-03-15,GPT-4 (Mar 2023),OpenAI,2.1e+25,Likely,Minerva (540B),7.66
+2023-12-06,Gemini 1.0 Ultra,Google DeepMind,5.0000000001e+25,Speculative,GPT-4 (Mar 2023),2.381
+2025-02-17,Grok 3,xAI,3.5e+26,Likely,Gemini 1.0 Ultra,7
+2025-02-27,GPT-4.5,OpenAI,3.8e+26,Likely,Grok 3,1.086
+2025-07-09,Grok 4,xAI,5.0000000000001e+26,Speculative,GPT-4.5,1.316
+2026-09-03,GPT-6 Astra,OpenAI,9.4e+26,Likely,Grok 4,1.88
