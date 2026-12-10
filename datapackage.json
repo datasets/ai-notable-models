@@ -1,7 +1,7 @@
 {
   "name": "ai-notable-models",
-  "title": "Notable AI Models: Training Compute, Parameters, Data and Cost (Epoch AI)",
-  "description": "Every model in Epoch AI's Notable AI models database, 1950 to the latest release: publication date, developer, country, domain, parameters, training compute (FLOP), training dataset size, training time, hardware, power draw and estimated training cost in 2023 US dollars where Epoch gives them, with Epoch's confidence rating and its frontier and large-scale flags. A second table lists running maxima of available training-compute estimates among notable models, ordered by publication date and then increasing compute within each date. Source: Epoch AI, 'Data on AI models' (CC BY 4.0). Refreshed weekly.",
+  "title": "Notable AI Models: Compute, Parameters and Cost (Epoch AI)",
+  "description": "Epoch AI’s notable model records, including training compute, parameters, dataset size and estimated cost where available, plus running compute maxima. Estimates and confidence ratings are retained. Updated weekly; selected models do not represent all AI models.",
   "status": "monitored",
   "keywords": ["artificial intelligence", "machine learning", "AI models", "training compute", "FLOP", "large language models", "Epoch AI"],
   "licenses": [

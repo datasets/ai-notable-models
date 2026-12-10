@@ -1,3 +1,7 @@
+Epoch AI’s notable model records, including training compute, parameters, dataset size and estimated cost where available, plus running compute maxima. Estimates and confidence ratings are retained. Updated weekly; selected models do not represent all AI models.
+
+## Coverage and sources
+
 Epoch AI's database of notable AI models as two tidy tables: one row per model with its publication date, developer, country, domain, parameter count, training compute in floating-point operations (FLOP), training dataset size, training time, hardware, power draw and estimated training cost, plus a second table of running maxima of available training-compute estimates among notable models. Epoch counts a model as notable if it advanced the state of the art, is highly cited, saw significant use, was historically significant or cost a lot to train. Many figures are Epoch's estimates rather than numbers the developers published; Epoch's confidence rating is included where supplied.
 
 Updated weekly by a scheduled job that downloads Epoch's CSVs and rebuilds the tables; `archive/sources.json` gives the retrieval date. Numbers quoted below are from the download of 28 November 2026 (1,102 models, the latest published on 10 November 2026).
