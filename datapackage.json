@@ -1,9 +1,17 @@
 {
   "name": "ai-notable-models",
-  "title": "Notable AI Models: Compute, Parameters and Cost (Epoch AI)",
-  "description": "Epoch AI’s notable model records, including training compute, parameters, dataset size and estimated cost where available, plus running compute maxima. Estimates and confidence ratings are retained. Updated weekly; selected models do not represent all AI models.",
+  "title": "Notable AI Models: Training Compute, Size and Cost",
+  "description": "The computing power used to train notable AI models has grown about fourfold a year since 2010; the biggest, GPT-6 Astra, used about 3,000 times as much as GPT-3. Epoch AI's records of more than 1,100 notable AI models since 1950, with training compute, parameters and estimated cost, updated weekly.",
   "status": "monitored",
-  "keywords": ["artificial intelligence", "machine learning", "AI models", "training compute", "FLOP", "large language models", "Epoch AI"],
+  "keywords": [
+    "artificial intelligence",
+    "machine learning",
+    "AI models",
+    "training compute",
+    "FLOP",
+    "large language models",
+    "Epoch AI"
+  ],
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -29,7 +37,11 @@
       "path": "https://epoch.ai/data/ai-models-documentation/records"
     }
   ],
-  "upkeep": { "mode": "living", "refresh": "weekly", "workflow": ".github/workflows/update.yml" },
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
   "resources": [
     {
       "path": "data/notable-models.csv",
@@ -39,29 +51,115 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          { "name": "model", "type": "string", "description": "Model name, as Epoch AI records it (Epoch's 'Model', unique in the database)." },
-          { "name": "publication_date", "type": "date", "description": "Publication, announcement or release date (YYYY-MM-DD). Epoch writes YYYY-MM-15 when only the month is known and YYYY-07-01 when only the year is known." },
-          { "name": "organization", "type": "string", "description": "Developing organization(s), comma-separated, as Epoch gives them (Epoch's 'Organization')." },
-          { "name": "organization_category", "type": "string", "description": "Kind of developer: Industry, Academia, Research collective, Government; comma-separated, each written once (Epoch gives one per organization)." },
-          { "name": "country", "type": "string", "description": "Country or countries of the developing organization(s), comma-separated, each written once (Epoch's 'Country (of organization)'). 'Multinational' marks organizations tied to several countries." },
-          { "name": "domain", "type": "string", "description": "Broad machine-learning domain(s), comma-separated, e.g. Language, Vision, Multimodal, Games, Biology." },
-          { "name": "task", "type": "string", "description": "Specific task(s) the model is designed for, comma-separated, as Epoch labels them." },
-          { "name": "parameters", "type": "number", "description": "Number of learnable parameters (weights and biases). Empty where Epoch has no figure." },
-          { "name": "training_compute_flop", "type": "number", "description": "Total training compute in floating-point operations (FLOP), pretraining plus fine-tuning; for a fine-tuned model this includes the base model's training. Reported by the developer or estimated by Epoch (see confidence). Empty where Epoch has no estimate." },
-          { "name": "training_dataset_size", "type": "number", "description": "Epoch's 'Training dataset size (total)', preserved without unit conversion. Units vary by model and may be unclear; language-model values can represent words or tokens. Consult 'Dataset size notes' in the archived source before comparing. Empty where Epoch has no figure or gives several different values." },
-          { "name": "training_time_hours", "type": "number", "description": "Recorded or estimated wall-clock training time in hours (not chip-hours), including the model's training phases but excluding training of a previously published base model." },
-          { "name": "training_hardware", "type": "string", "description": "Type(s) of chip used for training, comma-separated." },
-          { "name": "hardware_quantity", "type": "number", "description": "Number of chips used for training." },
-          { "name": "training_power_draw_w", "type": "number", "description": "Power draw of the training hardware in watts, as estimated by Epoch (chips x chip TDP x data-centre PUE x server overhead)." },
-          { "name": "training_compute_cost_2023_usd", "type": "number", "description": "Estimated cost of the training compute in 2023 US dollars, by Epoch's 'amortized hardware capex plus energy' method. Not what the developer spent in total." },
-          { "name": "confidence", "type": "string", "description": "Epoch's confidence in the training compute, parameters and dataset size (the least certain of those given). Confident: 90% interval within about 3x either way; Likely: about 10x; Speculative: about 31x; Unknown: too little information. Empty where Epoch gives none." },
-          { "name": "notability_criteria", "type": "string", "description": "Why Epoch counts the model as notable, comma-separated: SOTA improvement, Highly cited, Historical significance, Significant use, Training cost, Discretionary." },
-          { "name": "model_accessibility", "type": "string", "description": "How the public can use the model: Open weights (unrestricted / restricted use / non-commercial), API access, Hosted access (no API), Limited access, Unreleased. Empty where Epoch gives none." },
-          { "name": "frontier_model", "type": "boolean", "description": "true if Epoch flags the model as a frontier model: in the top 5 by training compute at the time of its release." },
-          { "name": "large_scale", "type": "boolean", "description": "true if the model is in Epoch's Large-scale AI models list (trained, or possibly trained, with at least 1e23 FLOP). Epoch's list leaves out some fine-tuned models whose total compute, counting the base model, is over 1e23 FLOP, so this is not the same as training_compute_flop >= 1e23." },
-          { "name": "link", "type": "string", "description": "Link(s) to the paper, technical report or announcement; several links are separated by spaces." }
+          {
+            "name": "model",
+            "type": "string",
+            "description": "Model name, as Epoch AI records it (Epoch's 'Model', unique in the database)."
+          },
+          {
+            "name": "publication_date",
+            "type": "date",
+            "description": "Publication, announcement or release date (YYYY-MM-DD). Epoch writes YYYY-MM-15 when only the month is known and YYYY-07-01 when only the year is known."
+          },
+          {
+            "name": "organization",
+            "type": "string",
+            "description": "Developing organization(s), comma-separated, as Epoch gives them (Epoch's 'Organization')."
+          },
+          {
+            "name": "organization_category",
+            "type": "string",
+            "description": "Kind of developer: Industry, Academia, Research collective, Government; comma-separated, each written once (Epoch gives one per organization)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or countries of the developing organization(s), comma-separated, each written once (Epoch's 'Country (of organization)'). 'Multinational' marks organizations tied to several countries."
+          },
+          {
+            "name": "domain",
+            "type": "string",
+            "description": "Broad machine-learning domain(s), comma-separated, e.g. Language, Vision, Multimodal, Games, Biology."
+          },
+          {
+            "name": "task",
+            "type": "string",
+            "description": "Specific task(s) the model is designed for, comma-separated, as Epoch labels them."
+          },
+          {
+            "name": "parameters",
+            "type": "number",
+            "description": "Number of learnable parameters (weights and biases). Empty where Epoch has no figure."
+          },
+          {
+            "name": "training_compute_flop",
+            "type": "number",
+            "description": "Total training compute in floating-point operations (FLOP), pretraining plus fine-tuning; for a fine-tuned model this includes the base model's training. Reported by the developer or estimated by Epoch (see confidence). Empty where Epoch has no estimate."
+          },
+          {
+            "name": "training_dataset_size",
+            "type": "number",
+            "description": "Epoch's 'Training dataset size (total)', preserved without unit conversion. Units vary by model and may be unclear; language-model values can represent words or tokens. Consult 'Dataset size notes' in the archived source before comparing. Empty where Epoch has no figure or gives several different values."
+          },
+          {
+            "name": "training_time_hours",
+            "type": "number",
+            "description": "Recorded or estimated wall-clock training time in hours (not chip-hours), including the model's training phases but excluding training of a previously published base model."
+          },
+          {
+            "name": "training_hardware",
+            "type": "string",
+            "description": "Type(s) of chip used for training, comma-separated."
+          },
+          {
+            "name": "hardware_quantity",
+            "type": "number",
+            "description": "Number of chips used for training."
+          },
+          {
+            "name": "training_power_draw_w",
+            "type": "number",
+            "description": "Power draw of the training hardware in watts, as estimated by Epoch (chips x chip TDP x data-centre PUE x server overhead)."
+          },
+          {
+            "name": "training_compute_cost_2023_usd",
+            "type": "number",
+            "description": "Estimated cost of the training compute in 2023 US dollars, by Epoch's 'amortized hardware capex plus energy' method. Not what the developer spent in total."
+          },
+          {
+            "name": "confidence",
+            "type": "string",
+            "description": "Epoch's confidence in the training compute, parameters and dataset size (the least certain of those given). Confident: 90% interval within about 3x either way; Likely: about 10x; Speculative: about 31x; Unknown: too little information. Empty where Epoch gives none."
+          },
+          {
+            "name": "notability_criteria",
+            "type": "string",
+            "description": "Why Epoch counts the model as notable, comma-separated: SOTA improvement, Highly cited, Historical significance, Significant use, Training cost, Discretionary."
+          },
+          {
+            "name": "model_accessibility",
+            "type": "string",
+            "description": "How the public can use the model: Open weights (unrestricted / restricted use / non-commercial), API access, Hosted access (no API), Limited access, Unreleased. Empty where Epoch gives none."
+          },
+          {
+            "name": "frontier_model",
+            "type": "boolean",
+            "description": "true if Epoch flags the model as a frontier model: in the top 5 by training compute at the time of its release."
+          },
+          {
+            "name": "large_scale",
+            "type": "boolean",
+            "description": "true if the model is in Epoch's Large-scale AI models list (trained, or possibly trained, with at least 1e23 FLOP). Epoch's list leaves out some fine-tuned models whose total compute, counting the base model, is over 1e23 FLOP, so this is not the same as training_compute_flop >= 1e23."
+          },
+          {
+            "name": "link",
+            "type": "string",
+            "description": "Link(s) to the paper, technical report or announcement; several links are separated by spaces."
+          }
         ],
-        "primaryKey": ["model"]
+        "primaryKey": [
+          "model"
+        ]
       }
     },
     {
@@ -72,44 +170,145 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          { "name": "publication_date", "type": "date", "description": "Publication date of the model (as in notable-models)." },
-          { "name": "model", "type": "string", "description": "Model whose recorded training compute exceeds every preceding value after sorting notable models by publication date, then increasing compute, then model name. Same-day ordering is a construction, not established release chronology." },
-          { "name": "organization", "type": "string", "description": "Developing organization(s), as in notable-models." },
-          { "name": "training_compute_flop", "type": "number", "description": "Training compute in FLOP, as in notable-models." },
-          { "name": "confidence", "type": "string", "description": "Epoch's confidence rating for the model's estimates, as in notable-models." },
-          { "name": "previous_record_model", "type": "string", "description": "Preceding model in the constructed record sequence. Empty for the first row." },
-          { "name": "times_previous_record", "type": "number", "description": "training_compute_flop divided by the previous record's, to 4 significant figures. Calculated for this dataset." }
+          {
+            "name": "publication_date",
+            "type": "date",
+            "description": "Publication date of the model (as in notable-models)."
+          },
+          {
+            "name": "model",
+            "type": "string",
+            "description": "Model whose recorded training compute exceeds every preceding value after sorting notable models by publication date, then increasing compute, then model name. Same-day ordering is a construction, not established release chronology."
+          },
+          {
+            "name": "organization",
+            "type": "string",
+            "description": "Developing organization(s), as in notable-models."
+          },
+          {
+            "name": "training_compute_flop",
+            "type": "number",
+            "description": "Training compute in FLOP, as in notable-models."
+          },
+          {
+            "name": "confidence",
+            "type": "string",
+            "description": "Epoch's confidence rating for the model's estimates, as in notable-models."
+          },
+          {
+            "name": "previous_record_model",
+            "type": "string",
+            "description": "Preceding model in the constructed record sequence. Empty for the first row."
+          },
+          {
+            "name": "times_previous_record",
+            "type": "number",
+            "description": "training_compute_flop divided by the previous record's, to 4 significant figures. Calculated for this dataset."
+          }
         ],
-        "primaryKey": ["model"]
+        "primaryKey": [
+          "model"
+        ]
       }
     }
   ],
   "views": [
     {
       "name": "training-compute-chart",
-      "title": "Training compute of notable AI models, FLOP (log scale)",
-      "resources": ["notable-models"],
+      "title": "Training compute for AI models has grown about fourfold a year since 2010",
+      "resources": [
+        "notable-models"
+      ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
         "height": 380,
         "transform": [
-          { "filter": "isValid(datum.training_compute_flop) && datum.training_compute_flop > 0" }
+          {
+            "filter": "isValid(datum.training_compute_flop) && datum.training_compute_flop > 0"
+          },
+          {
+            "calculate": "datum.frontier_model === true || datum.frontier_model === 'true' ? 'Frontier model' : 'Other notable model'",
+            "as": "Model type"
+          }
         ],
-        "mark": { "type": "point", "filled": true, "size": 22, "opacity": 0.6 },
+        "mark": {
+          "type": "point",
+          "filled": true,
+          "size": 22,
+          "opacity": 0.6
+        },
         "encoding": {
-          "x": { "field": "publication_date", "type": "temporal", "axis": { "title": null } },
-          "y": { "field": "training_compute_flop", "type": "quantitative", "scale": { "type": "log" }, "axis": { "title": "Training compute (FLOP, log scale)", "format": ".0e" } },
-          "color": { "field": "frontier_model", "type": "nominal", "title": "Frontier model" },
+          "x": {
+            "field": "publication_date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "training_compute_flop",
+            "type": "quantitative",
+            "scale": {
+              "type": "log"
+            },
+            "axis": {
+              "title": "Training compute (FLOP, log scale)",
+              "labelExpr": "'10^' + round(log(datum.value) / LN10)"
+            }
+          },
+          "color": {
+            "field": "Model type",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Frontier model",
+                "Other notable model"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            },
+            "legend": {
+              "orient": "top-left"
+            }
+          },
           "tooltip": [
-            { "field": "model", "type": "nominal" },
-            { "field": "organization", "type": "nominal" },
-            { "field": "publication_date", "type": "temporal", "format": "%d %b %Y" },
-            { "field": "training_compute_flop", "type": "quantitative", "format": ".2e" },
-            { "field": "confidence", "type": "nominal" }
+            {
+              "field": "model",
+              "type": "nominal",
+              "title": "Model"
+            },
+            {
+              "field": "organization",
+              "type": "nominal",
+              "title": "Developer"
+            },
+            {
+              "field": "publication_date",
+              "type": "temporal",
+              "format": "%d %b %Y",
+              "title": "Published"
+            },
+            {
+              "field": "training_compute_flop",
+              "type": "quantitative",
+              "format": ".2e",
+              "title": "Training compute (FLOP)"
+            },
+            {
+              "field": "confidence",
+              "type": "nominal",
+              "title": "Confidence"
+            }
           ]
         }
-      }
+      },
+      "description": "Each dot is one notable model, by publication date. Log scale: each gridline is 100 times the one below. Frontier models (the most compute-intensive of their time) in black."
     }
   ]
 }

@@ -1,4 +1,4 @@
-Epoch AI’s notable model records, including training compute, parameters, dataset size and estimated cost where available, plus running compute maxima. Estimates and confidence ratings are retained. Updated weekly; selected models do not represent all AI models.
+The computing power used to train notable AI models has grown about fourfold a year since 2010; the biggest, GPT-6 Astra, used about 3,000 times as much as GPT-3. Epoch AI's records of more than 1,100 notable AI models since 1950, with training compute, parameters and estimated cost, updated weekly.
 
 ## Coverage and sources
 
