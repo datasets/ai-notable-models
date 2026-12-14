@@ -1,21 +1,21 @@
 {
-  "retrieved": "2026-12-06",
+  "retrieved": "2026-12-14",
   "files": [
     {
       "name": "notable_ai_models.csv",
       "url": "https://epoch.ai/data/notable_ai_models.csv",
-      "bytes": 2299814,
-      "sha256": "05b26d3b445d1f6037aeb138ae2aed34bef5d0dc7146a512c9eb50a55ec436fc",
+      "bytes": 2300992,
+      "sha256": "5e0ae390ff3dd5b13fdc623535d5f0ce35cb1449a8bb3906ad9baa6358eb3eda",
       "lastModified": null,
-      "etag": "W/\"59369569a6f6427f4a1426b696b8202a\""
+      "etag": "W/\"1c1da813ad2108f4cf9938b76319cad0\""
     },
     {
       "name": "large_scale_ai_models.csv",
       "url": "https://epoch.ai/data/large_scale_ai_models.csv",
-      "bytes": 1118124,
-      "sha256": "e47aec0096be702160ecb8471800e1deb90be58fe7a7ae573d8ccd5b54eb6544",
+      "bytes": 1120290,
+      "sha256": "94a46a8b24cbc67bb91848ad6b8d3f250bb99a51eec44604856779d56e93a63b",
       "lastModified": null,
-      "etag": "W/\"297dba2d1b21ced622e0c755a6e1bdf1\""
+      "etag": "W/\"b0f790dfb5483e38459876e8cab098ea\""
     }
   ]
 }
