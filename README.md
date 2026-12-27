@@ -1,4 +1,4 @@
-The computing power used to train notable AI models has grown about fourfold a year since 2010; the biggest, GPT-6 Astra, used about 3,000 times as much as GPT-3. Epoch AI's records of more than 1,100 notable AI models since 1950, with training compute, parameters and estimated cost, updated weekly.
+In 1950 a machine learned to solve a maze with 40 calculations; GPT-6 Astra took about 900 trillion trillion. The computing power used to train notable AI models has grown about fourfold a year since 2010. Epoch AI's records of more than 1,100 notable AI models since 1950, with training compute, parameters and estimated cost, updated weekly.
 
 ## Coverage and sources
 
