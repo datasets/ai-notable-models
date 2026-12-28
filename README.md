@@ -14,6 +14,10 @@ The highest recorded point estimate in the notable-model table is OpenAI's GPT-6
 
 These are point estimates. Epoch labels GPT-3 Confident and GPT-6 Astra Likely. The generic Likely category allows roughly a factor of 10 either way, but Astra's archived compute notes give a narrower interval of about 5e26 to 2e27 FLOP. The ratio and endpoint growth rate inherit uncertainty in both estimates. Method: the trend is an ordinary least-squares fit of log2(training compute) on publication date; the endpoint ratio is GPT-6 Astra's compute divided by GPT-3's, and its doubling time is the years between them (days / 365.25) x 12 / log2 of that ratio.
 
+## Stories from this data
+
+- [How big a job can AI do now?](https://datahub.io/blog/how-big-a-job-can-ai-do): In 2019 a leading AI could do about three seconds of a person's work. METR, a non-profit, has timed how long a job the best ones can do now.
+
 ## Data
 
 `data/notable-models.csv`: one row per notable model (1,102 rows on 28 November 2026; 546 have a training compute estimate, 734 a parameter count, 180 a training cost). Newest first.
