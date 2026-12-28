@@ -1,13 +1,13 @@
 {
-  "retrieved": "2026-12-21",
+  "retrieved": "2026-12-28",
   "files": [
     {
       "name": "notable_ai_models.csv",
       "url": "https://epoch.ai/data/notable_ai_models.csv",
-      "bytes": 2314856,
-      "sha256": "4770af596d5c7354a4e1631c55a73a5908266913c4ed8094f7ad787b2152b2b2",
+      "bytes": 2314854,
+      "sha256": "0f6f82dbd88f7d74f10cac2969fb4e8d0ab35d75939b7a3a57839ee0acb201d0",
       "lastModified": null,
-      "etag": "W/\"8fbfbd7aa61ae298ca863cc95a6540cf\""
+      "etag": "W/\"44b537d980e261583c537ec50836eb1e\""
     },
     {
       "name": "large_scale_ai_models.csv",
